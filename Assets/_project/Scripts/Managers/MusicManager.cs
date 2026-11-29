@@ -7,9 +7,11 @@ using UnityEngine.Audio;
 public class MusicManager : MonoBehaviour
 {
     public static MusicManager Instance;
+    [Header("Audio Source")]
     [SerializeField] AudioMixerSnapshot _patrolMusicSnapshot, _combatMusicSnapshot;
     [SerializeField] AudioClip[] _patrolMusic, _combatMusic;
     [SerializeField] AudioSource _patrolAudioSource, _combatAudioSource;
+
     int _patrolMusicIndex, _combatMusicIndex;
 
     void Awake()

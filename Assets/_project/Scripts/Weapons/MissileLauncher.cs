@@ -10,27 +10,27 @@ public class MissileLauncher : MonoBehaviour
     [SerializeField] GameObject _misslePrefab;
     [SerializeField] int _missiles = 4, _reload = 4;
     [SerializeField] float _coolDown = 2f, _reloadTime = 10f;
-    [SerializeField] AudioClip _launchSound;
+    [SerializeField] AudioClip _launchSound, _emptySound;
 
 
     public int MissileCapacity => _missiles;
-    public int Missiles => _missilreRemaining;
+    public int Missiles => _missileRemaining;
     public float ReloadPercent => 1f - (_reloadDelay/_reloadTime);
     public int Reloads => _reloadRemaining;
-    public bool Reloading => _missilreRemaining < 1 && _reloadRemaining > 0 && _reloadDelay > 0f;
+    public bool Reloading => _missileRemaining < 1 && _reloadRemaining > 0 && _reloadDelay > 0f;
     public UnityEvent MissileFired, MissileReloaded;
     AudioSource _audioSource;
     iWeaponControls _weaponInput;
 
     Transform _transform, _target;
     RadarScreen _radarScreen;
-    int _missilreRemaining, _reloadRemaining;
+    int _missileRemaining, _reloadRemaining;
     float _fireDelay, _reloadDelay;
     bool CanFire
     {
         get
         {
-            if (_missilreRemaining < 1) return false;
+            if (_missileRemaining < 1) return false;
             _fireDelay -= Time.deltaTime;
             return _fireDelay <= 0f;
         }
@@ -39,7 +39,7 @@ public class MissileLauncher : MonoBehaviour
     {
         get
         {
-            if (_missilreRemaining > 0 ||  _reloadRemaining < 1) return false;
+            if (_missileRemaining > 0 ||  _reloadRemaining < 1) return false;
             _reloadDelay -= Time.deltaTime;
             return _reloadDelay <= 0f;
         }
@@ -54,7 +54,7 @@ public class MissileLauncher : MonoBehaviour
     }
      void OnEnable()
     {
-        _missilreRemaining = _missiles;
+        _missileRemaining = _missiles;
         _reloadRemaining = _reload;
         _fireDelay = 0f;
         _reloadDelay = _reloadTime;
@@ -73,7 +73,7 @@ public class MissileLauncher : MonoBehaviour
 
      void FireMissile()
     {
-        if (_launchSound)
+        if (_launchSound && _missileRemaining > 0)
         {
             _audioSource.PlayOneShot(_launchSound, 2f);
         }
@@ -83,7 +83,7 @@ public class MissileLauncher : MonoBehaviour
             missile.Init(_target ? _target : _radarScreen.LockOnTarget);
         }
         missile.gameObject.SetActive(true);
-        _missilreRemaining--;
+        _missileRemaining--;
         _fireDelay = _coolDown;
 
         MissileFired.Invoke();
@@ -92,7 +92,7 @@ public class MissileLauncher : MonoBehaviour
      void ReloadMissile()
     {
         _reloadRemaining--;
-        _missilreRemaining = _missiles;
+        _missileRemaining = _missiles;
         _reloadDelay = _reloadTime;
         _fireDelay = 0f;
 
@@ -107,5 +107,15 @@ public class MissileLauncher : MonoBehaviour
     public void SetTarget(Transform target)
     {
         _target = target;
+    }
+    public void Resupply()
+    {
+        _reloadRemaining = _reload;
+        _missileRemaining = _missiles;
+
+        _fireDelay = 0f;
+        _reloadDelay = _reloadTime;
+
+        MissileReloaded.Invoke();
     }
 }

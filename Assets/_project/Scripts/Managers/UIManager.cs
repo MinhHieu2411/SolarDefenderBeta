@@ -2,12 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using TMPro;
 
 public class UIManager : MonoBehaviour
 {
+    public static UIManager Instance;
+
     [SerializeField] TargetIndicator _targetIndicatorPrefab;
     [SerializeField] Canvas _mainCanvas;
-    public static UIManager Instance;
+    [SerializeField] TMP_Text _scoreText, _highScoreText;
     List<TargetIndicator> _targetIndicators;
     private void Awake()
     {

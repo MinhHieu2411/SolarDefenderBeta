@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77405a3bc4b6ea4abf2ded6d8bc0b36, type: 3}
   m_Name: PlayerFighter
   m_EditorClassIdentifier: 
-  _thrustForce: 5000
+  _thrustForce: 6000
   _pitchForce: 2000
   _rollForce: 3000
   _yawForce: 2000

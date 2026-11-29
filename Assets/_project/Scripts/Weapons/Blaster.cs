@@ -10,7 +10,7 @@ public class Blaster : MonoBehaviour
 
     [SerializeField] Projectile _projectilePrefab;
     [SerializeField] Transform _muzzle;
-    [SerializeField] AudioClip _fireSound;
+    [SerializeField] AudioClip _fireSound, _emptySound;
 
     public float CapacitorChargePercentage => _capacitor / _maxCapacitor;
     public float CoolDownPercent => Mathf.Clamp(_coolDown / _coolDownTime, 0f, 1f);
@@ -60,16 +60,21 @@ public class Blaster : MonoBehaviour
 
     void FireProjectile()
     {
-        if (_fireSound)
-        {
-            _audioSource.PlayOneShot(_fireSound, 0.6f);
-        }
         _coolDown = _coolDownTime;
         bool fullCharge = _capacitor >= _costPerShot;
         _capacitor = Mathf.Max(_capacitor - _costPerShot, 0);
         Projectile projectile = Instantiate(_projectilePrefab, _muzzle.position, transform.rotation);
         projectile.gameObject.SetActive(false);
-        projectile.Init(_launchForce, fullCharge ? _damage : (int)(_damage * 0.4f), _duration, _rigidbody.velocity, _rigidbody.angularVelocity);
+        if (fullCharge)
+        {
+            projectile.Init(_launchForce, _damage, _duration, _rigidbody.velocity, _rigidbody.angularVelocity);
+            _audioSource.PlayOneShot(_fireSound, 0.6f);
+        }
+        else
+        {
+            _audioSource.PlayOneShot(_emptySound, 0.6f);
+            return;
+        }
         projectile.gameObject.SetActive(true);
     }
 

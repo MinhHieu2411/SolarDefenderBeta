@@ -17,7 +17,10 @@ public class Shield : MonoBehaviour
     private void Awake()
     {
         _renderer = GetComponent<Renderer>();
-        _baseColor = _renderer.material.color;
+        if (_renderer != null)
+        {
+            _baseColor = _renderer.material.color;
+        }
     }
     public void Init(int shieldStrength)
     {

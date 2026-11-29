@@ -832,6 +832,7 @@ MonoBehaviour:
   _coolDown: 2
   _reloadTime: 10
   _launchSound: {fileID: 8300000, guid: bad68fd459234b448af472fe5aefb313, type: 3}
+  _emptySound: {fileID: 8300000, guid: f84a2bf3a6b43994a970dab1c4bc6fe8, type: 3}
   MissileFired:
     m_PersistentCalls:
       m_Calls: []
@@ -5799,6 +5800,8 @@ GameObject:
   - component: {fileID: 8833231091635865576}
   - component: {fileID: 3468518768663407849}
   - component: {fileID: 5984531292516029389}
+  - component: {fileID: 5429534604911185477}
+  - component: {fileID: 2097568044843399219}
   m_Layer: 12
   m_Name: PlayerShip
   m_TagString: Player
@@ -10749,6 +10752,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _explosionPrefab: {fileID: 7432061600719041798, guid: 00f5350b2b81dbf429b6ce950ca4dd13, type: 3}
+--- !u!64 &5429534604911185477
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6148295911378612741}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 0}
+--- !u!114 &2097568044843399219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6148295911378612741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a2f9f2801baab74abc8fb14ed770009, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6201230997072085678
 GameObject:
   m_ObjectHideFlags: 0
@@ -12326,6 +12363,7 @@ MonoBehaviour:
   _projectilePrefab: {fileID: -8324033813371328611, guid: 4319b107587a300438a84085a12051d6, type: 3}
   _muzzle: {fileID: 6181298072359044105}
   _fireSound: {fileID: 8300000, guid: 380a61624a607f042ab5e96218f37633, type: 3}
+  _emptySound: {fileID: 8300000, guid: f84a2bf3a6b43994a970dab1c4bc6fe8, type: 3}
 --- !u!82 &2173209964418369947
 AudioSource:
   m_ObjectHideFlags: 0
@@ -12758,6 +12796,7 @@ MonoBehaviour:
   _projectilePrefab: {fileID: -8324033813371328611, guid: 4319b107587a300438a84085a12051d6, type: 3}
   _muzzle: {fileID: 2478721532494444416}
   _fireSound: {fileID: 8300000, guid: 380a61624a607f042ab5e96218f37633, type: 3}
+  _emptySound: {fileID: 8300000, guid: f84a2bf3a6b43994a970dab1c4bc6fe8, type: 3}
 --- !u!82 &6656052815065327202
 AudioSource:
   m_ObjectHideFlags: 0
@@ -13286,6 +13325,7 @@ MonoBehaviour:
   _coolDown: 2
   _reloadTime: 10
   _launchSound: {fileID: 8300000, guid: bad68fd459234b448af472fe5aefb313, type: 3}
+  _emptySound: {fileID: 8300000, guid: f84a2bf3a6b43994a970dab1c4bc6fe8, type: 3}
   MissileFired:
     m_PersistentCalls:
       m_Calls: []

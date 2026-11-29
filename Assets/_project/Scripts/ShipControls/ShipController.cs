@@ -22,8 +22,6 @@ public class ShipController : MonoBehaviour
     Rigidbody _rigidbody;
 
     [Header("Simulation values")]
-    /*[Range(0f, 2f)]
-    [SerializeField] float _thrustAmount = 0f;*/
 
     [Range(-1f, 1f)]
     [SerializeField] float _pitchAmount = 0f;
@@ -76,10 +74,15 @@ public class ShipController : MonoBehaviour
         _damageHandler.HealthChanged.AddListener(OnHealthChanged);
         _damageHandler.ObjectDestroyEvent.AddListener(DestroyShip);
     }
+    /*public virtual void OnDisable()
+    {
+        if (_damageHandler == null) return;
 
+        _damageHandler.HealthChanged.RemoveListener(OnHealthChanged);
+        _damageHandler.ObjectDestroyEvent.RemoveListener(DestroyShip);
+    }*/
     public virtual void Update()
     {
-        //_thrustAmount = ControlInput.thrustAmount;
         _pitchAmount = MovementInput.pitchAmount;
         _rollAmount = MovementInput.rollAmount;
         _yawAmount = MovementInput.yawAmount;
@@ -101,23 +104,41 @@ public class ShipController : MonoBehaviour
         {
             _rigidbody.AddTorque(transform.up *(_yawAmount *_shipData.YawForce * Time.fixedDeltaTime));
         }
-        /*if(!Mathf.Approximately(0f, _thrustAmount))
-        {
-            _rigidbody.AddForce(transform.forward * (_thrustForce * _thrustAmount * Time.fixedDeltaTime));
-        }*/
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        //Debug.Log($"{gameObject.name} collided with {collision.collider.name}");
     }
     private void OnHealthChanged()
     {
-        //Debug.Log($"{gameObject.name} health is {_damageHandler.Health}/{_damageHandler.MaxHealth}");
     }
     private void DestroyShip()
     {
         gameObject.SetActive(false);
     }
+    public void Resupply()
+    {
+        // Restore Health
+        if (_damageHandler != null)
+        {
+            _damageHandler.Init(_shipData.MaxHealth);
+        }
 
+        // Restore Shield
+        if (_shield != null)
+        {
+            _shield.Init(_shipData.ShieldStrength);
+        }
+
+        // Restore Missiles
+        foreach (MissileLauncher launcher in _missileLaunchers)
+        {
+            if (launcher != null)
+            {
+                launcher.Resupply();
+            }
+        }
+
+        Debug.Log("Ship Resupplied!");
+    }
 }

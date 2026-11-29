@@ -8,6 +8,7 @@ TagManager:
   - FollowCamera
   - RearCamera
   - PlayerProjectile
+  - MotherShip
   layers:
   - Default
   - TransparentFX
@@ -24,7 +25,7 @@ TagManager:
   - Player
   - AsteroidFractures
   - ExplosionEffects
-  - 
+  - MotherShip
   - 
   - 
   - 

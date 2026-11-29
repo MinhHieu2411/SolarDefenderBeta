@@ -7,7 +7,10 @@ public class GameManager : MonoBehaviour
     bool ShouldQuitGame=>Input.GetKeyUp(KeyCode.Escape);
      void Awake()
     {
-        if(Instance != null && Instance != this)
+        Application.targetFrameRate = 120;
+        QualitySettings.vSyncCount = 0;
+
+        if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
