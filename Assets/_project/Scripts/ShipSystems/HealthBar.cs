@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class HealthBar : MonoBehaviour
 {
+    [SerializeField] bool _useBillboard = true;
     [SerializeField] Image _healthBarImage;
     [SerializeField] float _updateRate = 1f;
     [SerializeField] DamageHandler _damageHandler;
@@ -44,18 +45,24 @@ public class HealthBar : MonoBehaviour
     }
      void LateUpdate()
     {
-        if (_activeCamera)
+        if (_useBillboard && _activeCamera)
         {
-            Vector3 directionToCamera =_activeCamera.position - _transform.position;
-
+            Vector3 directionToCamera = _activeCamera.position - _transform.position;
             if (directionToCamera.sqrMagnitude > 0.001f)
             {
-                _transform.rotation = Quaternion.LookRotation(directionToCamera,_activeCamera.up);
+                _transform.rotation = Quaternion.LookRotation(
+                    directionToCamera,
+                    _activeCamera.up
+                );
             }
         }
         if (!_damageHandler || _healthBarImage == null) return;
         if (Mathf.Approximately(_healthBarImage.fillAmount, _targetFillAmount)) return;
-        _healthBarImage.fillAmount = Mathf.MoveTowards(_healthBarImage.fillAmount, _targetFillAmount, _updateRate * Time.deltaTime);
+        _healthBarImage.fillAmount = Mathf.MoveTowards(
+            _healthBarImage.fillAmount,
+            _targetFillAmount,
+            _updateRate * Time.deltaTime
+        );
     }
     void UpdateHealthBar()
     {

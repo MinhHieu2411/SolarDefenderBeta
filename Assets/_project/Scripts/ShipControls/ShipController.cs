@@ -6,8 +6,8 @@ using UnityEngine;
 public class ShipController : MonoBehaviour
 {
     [SerializeField] Shield _shield;
-    [Header("Ship input controls")] [SerializeField] MovementControlsBase _movementControls;
-    [SerializeField] WeaponControlsBase _weaponControls;
+    [Header("Ship input controls")] [SerializeField] protected MovementControlsBase _movementControls;
+    [SerializeField] protected WeaponControlsBase _weaponControls;
     [Header("Player")] [SerializeField] ShipDataSo _shipData;
 
     [Header("Ship components")]
@@ -15,6 +15,7 @@ public class ShipController : MonoBehaviour
 
     [Header("Ship components")]
     [SerializeField] List<Blaster> _blasters;
+    [SerializeField] protected List<MissileLauncher> _missileLaunchers;
 
     [Header("Ship components")][SerializeField] AnimateCockpitControls _cockpitControls;
 
@@ -33,7 +34,7 @@ public class ShipController : MonoBehaviour
     [Range(-1f, 1f)]
     [SerializeField] float _yawAmount = 0f;
 
-    DamageHandler _damageHandler;
+    protected DamageHandler _damageHandler;
     iMovementControls MovementInput => _movementControls;
     iWeaponControls WeaponInput => _weaponControls;
 
@@ -54,7 +55,10 @@ public class ShipController : MonoBehaviour
         {
             blaster.Init(WeaponInput, _shipData.BlasterCoolDown,_shipData.BlasterLaunchForce, _shipData.BlasterProjectileDuration, _shipData.BlasterDamage, _rigidbody);
         }
-        //_cockpitControls.Init(MovementInput);
+        foreach (MissileLauncher missileLauncher in _missileLaunchers)
+        {
+            missileLauncher.Init(WeaponInput);
+        }
         if (_cockpitControls != null)
         {
             _cockpitControls.Init(MovementInput);
@@ -65,7 +69,7 @@ public class ShipController : MonoBehaviour
         }
         
     }
-    private void OnEnable()
+    public virtual void OnEnable()
     {
         if (_damageHandler == null) return;
         _damageHandler.Init(_shipData.MaxHealth);
@@ -73,7 +77,7 @@ public class ShipController : MonoBehaviour
         _damageHandler.ObjectDestroyEvent.AddListener(DestroyShip);
     }
 
-    void Update()
+    public virtual void Update()
     {
         //_thrustAmount = ControlInput.thrustAmount;
         _pitchAmount = MovementInput.pitchAmount;
@@ -109,7 +113,7 @@ public class ShipController : MonoBehaviour
     }
     private void OnHealthChanged()
     {
-        Debug.Log($"{gameObject.name} health is {_damageHandler.Health}/{_damageHandler.MaxHealth}");
+        //Debug.Log($"{gameObject.name} health is {_damageHandler.Health}/{_damageHandler.MaxHealth}");
     }
     private void DestroyShip()
     {

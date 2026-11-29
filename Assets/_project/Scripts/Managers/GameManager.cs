@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     {
         if (ShouldQuitGame)
         {
-            QuitGame();
+            //QuitGame();
         }
         if (Input.GetKeyDown(KeyCode.C))
         {
@@ -47,7 +47,7 @@ public class GameManager : MonoBehaviour
             MusicManager.Instance.PlayPatrolMusic();
         }
     }
-
+    /*
     private void QuitGame()
     {
 #if UNITY_EDITOR
@@ -56,5 +56,5 @@ public class GameManager : MonoBehaviour
         //handle WebGL
         Application.Quit();
 #endif
-    }
+    }*/
 }

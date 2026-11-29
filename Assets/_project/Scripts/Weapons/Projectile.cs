@@ -2,14 +2,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
+[RequireComponent(typeof(AudioSource))]
 public class Projectile : MonoBehaviour
 {
+
+    [SerializeField] AudioClip _impactSound;
     float _launchForce;
     int _damage;
     float _range;
     float _duration;
     Rigidbody _rigidBody;
     [SerializeField] Detonator _hitEffect;
+
+    AudioSource _audioSource;
 
     bool OutOfFuel
     {
@@ -23,6 +29,7 @@ public class Projectile : MonoBehaviour
     private void Awake()
     {
         _rigidBody = GetComponent<Rigidbody>();
+        _audioSource = SoundManager.Configure3DAudioSource(GetComponent<AudioSource>());
     }
 
     private void OnEnable()
@@ -47,10 +54,14 @@ public class Projectile : MonoBehaviour
         _rigidBody.velocity = velocity;
         _rigidBody.angularVelocity =    angularVelocity;
     }
-    private void OnCollisionEnter(Collision collision)
+     void OnCollisionEnter(Collision collision)
     {
         iDamageable damageable = collision.collider.gameObject.GetComponent<iDamageable>();
-        if(damageable != null)
+        if (_impactSound)
+        {
+            _audioSource.PlayOneShot(_impactSound);
+        }
+        if (damageable != null)
         {
             Vector3 hitPosition = collision.GetContact(0).point;
             damageable.TakeDamage(_damage, hitPosition);

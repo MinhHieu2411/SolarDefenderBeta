@@ -3,23 +3,17 @@ using UnityEngine;
 
 public class BotMovementControls : MovementControlsBase
 {
-    [SerializeField]
-    Transform _target;
+    [SerializeField]Transform _target;
 
-    [SerializeField]
-    bool _enableYaw = true;
+    [SerializeField] bool _enableYaw = true;
 
-    [SerializeField]
-    PIDController _yawPidController;
+    [SerializeField] PIDController _yawPidController;
 
-    [SerializeField]
-    bool _enablePitch = true;
+    [SerializeField] bool _enablePitch = true;
 
-    [SerializeField]
-    PIDController _pitchPidController;
+    [SerializeField] PIDController _pitchPidController;
 
-    [SerializeField]
-    CollisionAvoidance _collisionAvoidance;
+    [SerializeField] CollisionAvoidance _collisionAvoidance;
 
     public override float yawAmount => _yawAmount;
     public override float pitchAmount => _pitchAmount;
@@ -111,5 +105,10 @@ public class BotMovementControls : MovementControlsBase
         {
             _horizontalAvoidance = _collisionAvoidance.HorizontalAvoidance;
         }
+    }
+
+    public void SetTarget(Transform target)
+    {
+        _target = target;
     }
 }

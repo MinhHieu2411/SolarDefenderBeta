@@ -2,114 +2,177 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
+using UnityEngine.Events;
+using UnityEditor;
+using Random = UnityEngine.Random;
 
-public class BotShipController : MonoBehaviour
+public class BotShipController : ShipController
 {
-    [SerializeField] Shield _shield;
-    [Header("Ship input controls")] [SerializeField] MovementControlsBase _movementControls;
-    [SerializeField] WeaponControlsBase _weaponControls;
-    [Header("Movement values")] [SerializeField] EnemyFighterDataSo _shipData;
+    [SerializeField] float _patrolRange = 2000f, _attackRange = 1000f;
+    [SerializeField] LayerMask _targetMask, _playerMask;
 
-    [Header("Ship components")]
-    [SerializeField] List<ShipEngine> _engines;
-
-    [Header("Ship components")]
-    [SerializeField] List<Blaster> _blasters;
-
-
-    Rigidbody _rigidbody;
-
-    [Header("Simulation values")]
-    /*[Range(0f, 2f)]
-    [SerializeField] float _thrustAmount = 0f;*/
-
-    [Range(-1f, 1f)]
-    [SerializeField] float _pitchAmount = 0f;
-
-    [Range(-1f, 1f)]
-    [SerializeField] float _rollAmount = 0f;
-
-    [Range(-1f, 1f)]
-    [SerializeField] float _yawAmount = 0f;
-
-    DamageHandler _damageHandler;
-
-    iMovementControls MovementInput => _movementControls;
-    iWeaponControls WeaponInput => _weaponControls;
-
-    private void Awake()
+    enum EnemyShipState
     {
-        _rigidbody = GetComponent<Rigidbody>();
-        _rigidbody.interpolation = RigidbodyInterpolation.Interpolate;
-        _damageHandler = GetComponent<DamageHandler>();
-    }
+        None,
+        Patrol,
+        Attack,
+        Reposition,
+        Retreat
+    };
+    BotMovementControls _botMovementControls;
+    BotWeaponControl _botWeaponControls;
+    EnemyShipState _state = EnemyShipState.None;
+    Transform _transform;
+    GameObject PlayerShip => GameObject.FindGameObjectWithTag("Player");
+    Transform _target;
+    public UnityEvent<int> ShipDestroyed = new UnityEvent<int>();
 
-    void Start()
+    //data for debug
+    public string ShipState => _state.ToString();
+    public string TargetName => _target ? _target.name : "None";
+    public string DistanceToTarget
     {
-        foreach (ShipEngine engine  in _engines)
+        get
         {
-            engine.Init(MovementInput, _rigidbody, _shipData.ThrustForce/_engines.Count);
+            string distance = string.Empty;
+            if (_target)
+            {
+                distance = $"{Vector3.Distance(_target.position, _transform.position):F2}";
+            }
+            return distance;
         }
-        foreach(Blaster blaster in _blasters)
-        {
-            blaster.Init(WeaponInput, _shipData.BlasterCoolDown,_shipData.BlasterLaunchForce, _shipData.BlasterProjectileDuration, _shipData.BlasterDamage, _rigidbody);
-        }
-        //_cockpitControls.Init(MovementInput);
     }
-    private void OnEnable()
+    public string HealthLevel => $"{_damageHandler.Health} / {_damageHandler.MaxHealth}";
+
+    bool InAttackRange => Vector3.Distance(PlayerShip.transform.position, _transform.position) <= _attackRange;
+    bool ShouldRetreat => _damageHandler.Health < (_damageHandler.MaxHealth * 0.3f);
+    bool ReachedPatrolTarget => Vector3.Distance(_target.position, _transform.position) < 0.15f;
+    bool ShouldReposition => Physics.SphereCast(_transform.position, 3f, _transform.forward, out var hit, 100f, _playerMask);
+    public float VectorDifference => (PlayerShip.transform.forward - _transform.position).magnitude;
+
+    public override void OnEnable()
     {
-        if (_damageHandler == null) return;
-        _damageHandler.Init(_shipData.MaxHealth);
-        if (_shield != null)
-        {
-            _shield.Init(_shipData.ShieldStrength);
-        }
-        _damageHandler.HealthChanged.AddListener(OnHealthChanged);
-        _damageHandler.ObjectDestroyEvent.AddListener(DestroyShip);
+        _transform = transform;
+        _botMovementControls = (BotMovementControls)_movementControls;
+        _botWeaponControls = (BotWeaponControl)_weaponControls;
+        SetState(EnemyShipState.Patrol);
+        base.OnEnable();
     }
-    void Update()
+     void OnDisable()
     {
-        //_thrustAmount = ControlInput.thrustAmount;
-        _pitchAmount = MovementInput.pitchAmount;
-        _rollAmount = MovementInput.rollAmount;
-        _yawAmount = MovementInput.yawAmount;
+        ShipDestroyed.Invoke(GetInstanceID());
     }
 
-    //ship movements and env around
-    void FixedUpdate()
+    public override void Update()
     {
-        //player movement
-        if(!Mathf.Approximately(0f, _pitchAmount))
-        {
-            _rigidbody.AddTorque(transform.right * (_shipData.PitchForce*_pitchAmount*Time.fixedDeltaTime));
-        }
-        if (!Mathf.Approximately(0f, _rollAmount))
-        {
-            _rigidbody.AddTorque(transform.forward * (_shipData.RollForce * _rollAmount *Time.fixedDeltaTime));
-        }
-        if (!Mathf.Approximately(0f, _yawAmount))
-        {
-            _rigidbody.AddTorque(transform.up *(_yawAmount *_shipData.YawForce * Time.fixedDeltaTime));
-        }
-        /*if(!Mathf.Approximately(0f, _thrustAmount))
-        {
-            _rigidbody.AddForce(transform.forward * (_thrustForce * _thrustAmount * Time.fixedDeltaTime));
-        }*/
+        EnemyShipState state = GetNextState();
+        SetState(state);
+        base.Update();
     }
 
-    /*private void OnCollisionEnter(Collision collision)
+     EnemyShipState GetNextState()
     {
-        Debug.Log($"{gameObject.name} collided with {collision.collider.name}");
-    }*/
-
-
-    private void OnHealthChanged()
-    {
-        //Debug.Log($"{gameObject.name} health is {_damageHandler.Health}/{_damageHandler.MaxHealth}");
-    }
-    private void DestroyShip()
-    {
-        gameObject.SetActive(false);
+        EnemyShipState newState = _state switch
+        {
+            EnemyShipState.Patrol => Patrol(),
+            EnemyShipState.Attack => Attack(),
+            EnemyShipState.Reposition => Reposition(),
+            EnemyShipState.Retreat => Retreat(),
+            _ => EnemyShipState.None
+        };
+        return newState;
     }
 
+     EnemyShipState Patrol()
+    {
+        if (ShouldRetreat) return EnemyShipState.Retreat;
+        if (InAttackRange) return EnemyShipState.Attack;
+        if (ReachedPatrolTarget)
+        {
+            _target.position = Random.insideUnitSphere * _patrolRange;
+        }
+        return EnemyShipState.Patrol;
+    }
+    EnemyShipState Attack()
+    {
+        if (ShouldRetreat) return EnemyShipState.Retreat;
+        return ShouldReposition ? EnemyShipState.Reposition : EnemyShipState.Attack;
+    }
+    EnemyShipState Reposition()
+    {
+        if (ShouldRetreat) return EnemyShipState.Retreat;
+        return Vector3.Distance(_target.position, _transform.position) < 100f ? EnemyShipState.Attack : EnemyShipState.Reposition;
+    }
+    EnemyShipState Retreat()
+    {
+        return EnemyShipState.Retreat;
+    }
+
+    void SetState(EnemyShipState state)
+    {
+        if (_state == state) return;
+        _state  = state;
+        switch (state)
+        {
+            case EnemyShipState.Patrol:
+                if (!_target)
+                {
+                    _target = new GameObject("Patrol Target").transform;
+                    _target.position = Random.insideUnitSphere * _patrolRange;
+                    _botMovementControls.SetTarget(_target);
+                }
+                break;
+            case EnemyShipState.Attack:
+                if (_target)
+                {
+                    Destroy(_target.gameObject);
+                }
+                _target = PlayerShip.transform;
+                _botMovementControls.SetTarget(_target);
+                SetWeaponTarget(_target, _attackRange, _targetMask);
+                break;
+            case EnemyShipState.Reposition:
+                _botMovementControls.SetTarget(_target = GetRepositionTarget());
+                SetWeaponTarget(null, 0, 0);
+                break;
+            case EnemyShipState.Retreat:
+                _botMovementControls.SetTarget(_target = GetRetreatTarget());
+                SetWeaponTarget(null, 0, 0);
+                break;
+        }
+    }
+    Transform GetRepositionTarget()
+    {
+        var target = new GameObject("Reposition Target").transform;
+        var rand = Random.Range(1, 4);
+        var right = _transform.right;
+        var up = _transform.up;
+        var direction = rand switch
+        {
+            1 => right,
+            2 => right * -1,
+            3 => up,
+            4 => up * -1,
+            _ => _transform.forward * -1
+        };
+        target.position = _transform.position + direction * 250f;
+        return target;
+    }
+    private Transform GetRetreatTarget()
+    {
+        var direction = PlayerShip.transform.position - _transform.position;
+        var target = new GameObject("Retreat Target").transform;
+        target.position = direction * -5000f;
+        return target;
+    }
+
+    void SetWeaponTarget(Transform target, float attackRange, int targetMask)
+    {
+        foreach(MissileLauncher launcher in _missileLaunchers)
+        {
+            launcher.SetTarget(target);
+        }
+        _botWeaponControls.SetTarget(_target, attackRange, targetMask);
+    }
 }

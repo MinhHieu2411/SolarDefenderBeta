@@ -20,8 +20,9 @@ public class MissileLauncher : MonoBehaviour
     public bool Reloading => _missilreRemaining < 1 && _reloadRemaining > 0 && _reloadDelay > 0f;
     public UnityEvent MissileFired, MissileReloaded;
     AudioSource _audioSource;
+    iWeaponControls _weaponInput;
 
-    Transform _transform;
+    Transform _transform, _target;
     RadarScreen _radarScreen;
     int _missilreRemaining, _reloadRemaining;
     float _fireDelay, _reloadDelay;
@@ -64,7 +65,7 @@ public class MissileLauncher : MonoBehaviour
         {
             ReloadMissile();
         }
-        if(CanFire && Input.GetMouseButtonDown(1))
+        if(CanFire && _weaponInput is { SecondaryWeapon: true})
         {
             FireMissile();
         }
@@ -79,7 +80,7 @@ public class MissileLauncher : MonoBehaviour
         var missile = Instantiate(_misslePrefab, _transform.position, _transform.rotation).GetComponent<Missile>();
         if (_radarScreen)
         {
-            missile.Init(_radarScreen.LockOnTarget);
+            missile.Init(_target ? _target : _radarScreen.LockOnTarget);
         }
         missile.gameObject.SetActive(true);
         _missilreRemaining--;
@@ -96,5 +97,15 @@ public class MissileLauncher : MonoBehaviour
         _fireDelay = 0f;
 
         MissileReloaded.Invoke();
+    }
+
+    internal void Init(iWeaponControls weaponInput)
+    {
+        _weaponInput = weaponInput;
+    }
+
+    public void SetTarget(Transform target)
+    {
+        _target = target;
     }
 }

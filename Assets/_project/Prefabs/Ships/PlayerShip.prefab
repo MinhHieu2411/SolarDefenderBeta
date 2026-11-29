@@ -1027,6 +1027,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5612060017006515990}
   - component: {fileID: 4631518773714001781}
+  - component: {fileID: 236578345818520441}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -1070,6 +1071,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.5, y: 0.1, z: 1.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &236578345818520441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785377294197774267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &983730553265093059
 GameObject:
   m_ObjectHideFlags: 0
@@ -1163,6 +1178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6205860547899199365}
   - component: {fileID: 2221700849418991392}
+  - component: {fileID: 8036867238481578647}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -1206,6 +1222,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.65, y: 0.65, z: 3.55}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8036867238481578647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989388821524086249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &1033873844636137906
 GameObject:
   m_ObjectHideFlags: 0
@@ -1437,6 +1467,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7490071468493914495}
   - component: {fileID: 2684465740752165169}
+  - component: {fileID: 6463362900416507145}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -1480,6 +1511,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.3, y: 1.3, z: 3.6}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6463362900416507145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1123055776666445545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &1198297193872650792
 GameObject:
   m_ObjectHideFlags: 0
@@ -1490,6 +1535,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7787681396307308424}
   - component: {fileID: 814887119201607159}
+  - component: {fileID: 5734380960651362782}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -1533,6 +1579,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1, y: 1.35, z: 4.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5734380960651362782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1198297193872650792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &1308930833095039595
 GameObject:
   m_ObjectHideFlags: 0
@@ -2374,6 +2434,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4756729933140140054}
   - component: {fileID: 8170146744589615722}
+  - component: {fileID: 1968753187169056529}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -2417,6 +2478,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7, y: 1.6, z: 9.3}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1968753187169056529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2138416374870554763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &2431990069093625747
 GameObject:
   m_ObjectHideFlags: 0
@@ -2427,6 +2502,7 @@ GameObject:
   m_Component:
   - component: {fileID: 782266757043960753}
   - component: {fileID: 3243639020207713348}
+  - component: {fileID: 463450723212227948}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -2470,6 +2546,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.5, y: 0.1, z: 1.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &463450723212227948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2431990069093625747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &2495317659661918462
 GameObject:
   m_ObjectHideFlags: 0
@@ -2856,6 +2946,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6558191043822368498}
   - component: {fileID: 5446606114450761961}
+  - component: {fileID: 8499889148311335027}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -2899,6 +2990,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 0.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8499889148311335027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2811248923356394110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &2897854782158199179
 GameObject:
   m_ObjectHideFlags: 0
@@ -3540,6 +3645,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8563738927061690768}
   - component: {fileID: 5123635626897885793}
+  - component: {fileID: 7690029584870882311}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -3583,6 +3689,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.65, y: 0.65, z: 3.55}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7690029584870882311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3846459787069090741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &3864784324469319458
 GameObject:
   m_ObjectHideFlags: 0
@@ -3856,6 +3976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2658361375155315993}
   - component: {fileID: 2963667937150241975}
+  - component: {fileID: 6690936397679295946}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -3899,6 +4020,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 0.1, z: 4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6690936397679295946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4428100830931801399}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &4449175616371176140
 GameObject:
   m_ObjectHideFlags: 0
@@ -4659,6 +4794,7 @@ GameObject:
   m_Component:
   - component: {fileID: 16547638760604132}
   - component: {fileID: 4093558888166885649}
+  - component: {fileID: 4556237355782279433}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -4702,6 +4838,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 0.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4556237355782279433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5188802802064416705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &5230007413241946787
 GameObject:
   m_ObjectHideFlags: 0
@@ -5648,9 +5798,10 @@ GameObject:
   - component: {fileID: 8217782718840414065}
   - component: {fileID: 8833231091635865576}
   - component: {fileID: 3468518768663407849}
+  - component: {fileID: 5984531292516029389}
   m_Layer: 12
   m_Name: PlayerShip
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5738,6 +5889,9 @@ MonoBehaviour:
   _blasters:
   - {fileID: 714790599032012666}
   - {fileID: 7363876365634691859}
+  _missileLaunchers:
+  - {fileID: 3222974168274416886}
+  - {fileID: 2626596804334249411}
   _cockpitControls: {fileID: 7085653676030191217}
   _pitchAmount: 0
   _rollAmount: 0
@@ -10582,6 +10736,19 @@ MonoBehaviour:
   _coolDownBar:
   - {fileID: 0}
   - {fileID: 0}
+--- !u!114 &5984531292516029389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6148295911378612741}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff369e9eb6f03042b33865d9d730c2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _explosionPrefab: {fileID: 7432061600719041798, guid: 00f5350b2b81dbf429b6ce950ca4dd13, type: 3}
 --- !u!1 &6201230997072085678
 GameObject:
   m_ObjectHideFlags: 0
@@ -11365,6 +11532,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5168263899573661578}
   - component: {fileID: 1276580042557892918}
+  - component: {fileID: 5755005925911707918}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -11408,6 +11576,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7, y: 0.7, z: 5.7}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5755005925911707918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6760014354552541055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &6809460067729276293
 GameObject:
   m_ObjectHideFlags: 0
@@ -11418,6 +11600,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8601941294101481193}
   - component: {fileID: 8326841636650348664}
+  - component: {fileID: 8744309369273465018}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -11461,6 +11644,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 0.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8744309369273465018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6809460067729276293}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &6955440122458147368
 GameObject:
   m_ObjectHideFlags: 0
@@ -11504,6 +11701,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1742279032967462646}
   - component: {fileID: 5017647926034956878}
+  - component: {fileID: 4017138430979421674}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -11547,6 +11745,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 0.1, z: 4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4017138430979421674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6999150139070893074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &7133908000608235883
 GameObject:
   m_ObjectHideFlags: 0
@@ -11724,6 +11936,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7713669643919264866}
   - component: {fileID: 1681124205831073977}
+  - component: {fileID: 5273690567748418050}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -11767,6 +11980,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.7, y: 1.6, z: 9.3}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5273690567748418050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7186227264908893321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &7198933367400769785
 GameObject:
   m_ObjectHideFlags: 0
@@ -12288,6 +12515,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8969438368135385160}
   - component: {fileID: 9201395229892252680}
+  - component: {fileID: 2775709116531035475}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -12331,6 +12559,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1, y: 1.35, z: 4.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2775709116531035475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573994236599073058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &7589469911194676980
 GameObject:
   m_ObjectHideFlags: 0
@@ -13553,6 +13795,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4472101016446494160}
   - component: {fileID: 1681717598338667644}
+  - component: {fileID: 8309057779211547934}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -13596,6 +13839,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 0.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8309057779211547934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8329426380677065892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &8403263806502896963
 GameObject:
   m_ObjectHideFlags: 0
@@ -13606,6 +13863,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2451946601042093425}
   - component: {fileID: 6111822096170725524}
+  - component: {fileID: 570681171955951151}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -13649,6 +13907,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 0.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &570681171955951151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8403263806502896963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &8511960911144103887
 GameObject:
   m_ObjectHideFlags: 0
@@ -13847,6 +14119,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7415577210181701818}
   - component: {fileID: 8476607882590835}
+  - component: {fileID: 7729769464137647001}
   m_Layer: 12
   m_Name: Collider1
   m_TagString: Untagged
@@ -13890,6 +14163,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.5, y: 0.1, z: 0.9}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &7729769464137647001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8643492921990716891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a2bdff920b17784baa37a6a8011d9d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _damageDelegates:
+  - {fileID: 6148295911378612741}
 --- !u!1 &8689673611749038952
 GameObject:
   m_ObjectHideFlags: 0
