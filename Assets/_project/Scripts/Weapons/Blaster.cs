@@ -76,6 +76,7 @@ public class Blaster : MonoBehaviour
             return;
         }
         projectile.gameObject.SetActive(true);
+        MissionManager.Instance?.ReportProgress("tutorial_weapon1");
     }
     public void Resupply()
     {

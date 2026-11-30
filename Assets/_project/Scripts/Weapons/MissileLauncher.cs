@@ -78,6 +78,7 @@ public class MissileLauncher : MonoBehaviour
             _audioSource.PlayOneShot(_launchSound, 2f);
         }
         var missile = Instantiate(_misslePrefab, _transform.position, _transform.rotation).GetComponent<Missile>();
+        MissionManager.Instance?.ReportProgress("tutorial_weapon2");
         if (_radarScreen)
         {
             missile.Init(_target ? _target : _radarScreen.LockOnTarget);

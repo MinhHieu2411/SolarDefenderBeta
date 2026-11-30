@@ -1,24 +1,26 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CursorManagers : MonoBehaviour
 {
     private RectTransform _rectTransform;
-
     private void Awake()
     {
         _rectTransform = GetComponent<RectTransform>();
-    }
-
-    private void Start()
-    {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.None;
+        Graphic[] graphics = GetComponentsInChildren<Graphic>(true);
+        foreach (Graphic graphic in graphics)
+        {
+            graphic.raycastTarget = false;
+        }
     }
 
     private void Update()
     {
-        _rectTransform.position = Input.mousePosition;
+        if (_rectTransform != null)
+        {
+            _rectTransform.position = Input.mousePosition;
+        }
     }
 }

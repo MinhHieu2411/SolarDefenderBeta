@@ -30,7 +30,7 @@ MonoBehaviour:
 '
     hint: Press 2, 1, or Hold LeftCtrl
     requiredAmount: 3
-  - objectiveID: tutorial_foward
+  - objectiveID: tutorial_forward
     objectiveTitle: Increase Thrust
     description: Learn how to accelerate your spaceship.
     instruction: Press W to increase thrust level
@@ -67,14 +67,14 @@ MonoBehaviour:
     description: Learn how to use Blaster.
     instruction: Aim at a asteroid and Left Mouse Cick to fire your blaster.
     hint: LEFT MOUSE BUTTON
-    requiredAmount: 1
+    requiredAmount: 40
   - objectiveID: tutorial_weapon2
     objectiveTitle: Secondary Weapon
     description: Learn how to use Missile Launchers.
     instruction: Right Mouse Click to launch Missile, if there is a LockOn icon on
       target, Missile will chase it automatically.
     hint: RIGHT MOUSE BUTTON
-    requiredAmount: 0
+    requiredAmount: 8
   - objectiveID: tutorial_destroy
     objectiveTitle: Destroy Training Target
     description: Now your short-training is almost complete. Now demonstrate your

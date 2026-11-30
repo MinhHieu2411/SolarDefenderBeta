@@ -29,7 +29,10 @@ public class CameraManager : MonoBehaviour
             for (int i = 0; i < _virtualCameras.Count && i < 2; ++i)
             {
                 if (Input.GetKeyDown(KeyCode.Alpha1 + i))
+                {
+                    MissionManager.Instance?.ReportProgress("tutorial_camera");
                     return (VirtualCameras)i;
+                }
             }
             return VirtualCameras.NoCamera;
         }
@@ -60,6 +63,7 @@ public class CameraManager : MonoBehaviour
         {
             //SetActiveCamera(VirtualCameras.FollowBackCamera);
             SetActiveCamera(VirtualCameras.RearCamera);
+            MissionManager.Instance?.ReportProgress("tutorial_camera");
             //_hud.enabled = false;
         }
         else

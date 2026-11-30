@@ -341,7 +341,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2150563848019204256}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f273a2fee0b3ee42b4720218031af27, type: 3}
   m_Name: 
@@ -350,9 +350,56 @@ MonoBehaviour:
   - {fileID: 3674082542711272903, guid: 67604129851473f4da657210d3022f59, type: 3}
   _maxEnemies: 2
   _spawnInterval: 20
-  _firstSpawnInterval: 5
+  _firstSpawnInterval: 180
   _minSpawnRange: 500
   _maxSpawnRange: 2000
+--- !u!1 &3211889526052681350
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5637250656761915079}
+  - component: {fileID: 7020179323757263755}
+  m_Layer: 0
+  m_Name: MissionManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5637250656761915079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211889526052681350}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3209581337449387970}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7020179323757263755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211889526052681350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e069f4f5bfcc3434ea78b061333f2364, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _missionData: {fileID: 11400000, guid: 5fff2e8c9dba4ef40a48977e65164a7a, type: 2}
+  _missionUI: {fileID: 0}
+  _pauseWhileBrief: 1
 --- !u!1 &6324504398911897822
 GameObject:
   m_ObjectHideFlags: 0
@@ -432,6 +479,7 @@ Transform:
   - {fileID: 4705203925654348132}
   - {fileID: 6800397365948877523}
   - {fileID: 4206021558241263256}
+  - {fileID: 5637250656761915079}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6654983116267050388

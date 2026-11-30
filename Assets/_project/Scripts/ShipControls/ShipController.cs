@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Build;
 using UnityEngine;
 
 public class ShipController : MonoBehaviour
@@ -19,7 +20,6 @@ public class ShipController : MonoBehaviour
 
     [Header("Ship components")][SerializeField] AnimateCockpitControls _cockpitControls;
 
-    Rigidbody _rigidbody;
 
     [Header("Simulation values")]
 
@@ -32,6 +32,8 @@ public class ShipController : MonoBehaviour
     [Range(-1f, 1f)]
     [SerializeField] float _yawAmount = 0f;
 
+    Rigidbody _rigidbody;
+    bool _destroyHandled;
     protected DamageHandler _damageHandler;
     iMovementControls MovementInput => _movementControls;
     iWeaponControls WeaponInput => _weaponControls;
@@ -70,17 +72,19 @@ public class ShipController : MonoBehaviour
     public virtual void OnEnable()
     {
         if (_damageHandler == null) return;
+
+        _destroyHandled = false;
         _damageHandler.Init(_shipData.MaxHealth);
         _damageHandler.HealthChanged.AddListener(OnHealthChanged);
         _damageHandler.ObjectDestroyEvent.AddListener(DestroyShip);
     }
-    /*public virtual void OnDisable()
+    public virtual void OnDisable()
     {
         if (_damageHandler == null) return;
 
         _damageHandler.HealthChanged.RemoveListener(OnHealthChanged);
         _damageHandler.ObjectDestroyEvent.RemoveListener(DestroyShip);
-    }*/
+    }
     public virtual void Update()
     {
         _pitchAmount = MovementInput.pitchAmount;
@@ -114,6 +118,16 @@ public class ShipController : MonoBehaviour
     }
     private void DestroyShip()
     {
+        if (_destroyHandled) return;
+        _destroyHandled = true;
+        if (CompareTag("Player"))
+        {
+            PlayerDeadUI.Instance?.ShowDeadPanel();
+        }
+        if (CompareTag("Enemy"))
+        {
+            MissionManager.Instance?.ReportProgress("tutorial_destroy");
+        }
         gameObject.SetActive(false);
     }
     public void Resupply()
@@ -138,5 +152,7 @@ public class ShipController : MonoBehaviour
         {
             blaster.Resupply();
         }
+
+        MissionManager.Instance?.ReportProgress("tutorial_supply");
     }
 }
