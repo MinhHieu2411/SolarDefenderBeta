@@ -77,5 +77,8 @@ public class Blaster : MonoBehaviour
         }
         projectile.gameObject.SetActive(true);
     }
-
+    public void Resupply()
+    {
+        _capacitor = _maxCapacitor;
+    }
 }

@@ -118,19 +118,15 @@ public class ShipController : MonoBehaviour
     }
     public void Resupply()
     {
-        // Restore Health
         if (_damageHandler != null)
         {
             _damageHandler.Init(_shipData.MaxHealth);
         }
 
-        // Restore Shield
         if (_shield != null)
         {
             _shield.Init(_shipData.ShieldStrength);
         }
-
-        // Restore Missiles
         foreach (MissileLauncher launcher in _missileLaunchers)
         {
             if (launcher != null)
@@ -138,7 +134,9 @@ public class ShipController : MonoBehaviour
                 launcher.Resupply();
             }
         }
-
-        Debug.Log("Ship Resupplied!");
+        foreach (Blaster blaster in _blasters)
+        {
+            blaster.Resupply();
+        }
     }
 }
