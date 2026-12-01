@@ -16,6 +16,19 @@ MonoBehaviour:
   _missionTitle: Control Training
   _missionDescription: Learn basic spaceship controls and combat.
   _sceneName: Mission01_Tutorial
+  _introLines:
+  - subtitle: Welcome aboard, pilot.
+    voice: {fileID: 0}
+    durationWithoutVoice: 2
+    gapAfter: 0.5
+  - subtitle: This is your assigned combat spacecraft.
+    voice: {fileID: 0}
+    durationWithoutVoice: 2
+    gapAfter: 0.5
+  - subtitle: All systems are operational. Prepare for your first mission.
+    voice: {fileID: 0}
+    durationWithoutVoice: 3
+    gapAfter: 0.5
   _objectives:
   - objectiveID: tutorial_camera
     objectiveTitle: Changes Camera views
@@ -30,30 +43,40 @@ MonoBehaviour:
 '
     hint: Press 2, 1, or Hold LeftCtrl
     requiredAmount: 3
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_forward
     objectiveTitle: Increase Thrust
     description: Learn how to accelerate your spaceship.
     instruction: Press W to increase thrust level
     hint: W
     requiredAmount: 1
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_backward
     objectiveTitle: Decrease Thrust
     description: Reduce your spaceship thrust.
     instruction: Press S to decrease thrust level.
     hint: S
     requiredAmount: 1
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_pitch
     objectiveTitle: Pitch Control
     description: Learn how to control the vertical direction of your spaceship.
     instruction: Move your mouse up and down to change the ship's nose direction
     hint: MOUSE UP/DOWN
     requiredAmount: 1
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_yaw
     objectiveTitle: Yaw Control
     description: Learn how to rotate your spaceship left and right.
     instruction: Move your mouse horizontally.
     hint: MOUSE LEFT/RIGHT
     requiredAmount: 1
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_roll
     objectiveTitle: Roll Control
     description: Learn how to roll your spaceship.
@@ -62,12 +85,16 @@ MonoBehaviour:
       Press D to do a Right-rolling.'
     hint: A / D
     requiredAmount: 1
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_weapon1
     objectiveTitle: Primary Weapon
     description: Learn how to use Blaster.
     instruction: Aim at a asteroid and Left Mouse Cick to fire your blaster.
     hint: LEFT MOUSE BUTTON
     requiredAmount: 40
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_weapon2
     objectiveTitle: Secondary Weapon
     description: Learn how to use Missile Launchers.
@@ -75,16 +102,22 @@ MonoBehaviour:
       target, Missile will chase it automatically.
     hint: RIGHT MOUSE BUTTON
     requiredAmount: 8
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0
   - objectiveID: tutorial_destroy
     objectiveTitle: Destroy Training Target
     description: Now your short-training is almost complete. Now demonstrate your
       combat skill.
     instruction: Destroy all training spaceship.
     hint: Use your weapon and movements
-    requiredAmount: 3
+    requiredAmount: 10
+    enableEnemyManagerOnStart: 1
+    disableEnemyManagerOnComplete: 1
   - objectiveID: tutorial_supply
     objectiveTitle: Resupply your health and arms
     description: You can retreat to Mothership for healing and loading your ammo.
     instruction: Move to Mothership zone and stay there for 5s.
     hint: Stay beside Mothership
     requiredAmount: 1
+    enableEnemyManagerOnStart: 0
+    disableEnemyManagerOnComplete: 0

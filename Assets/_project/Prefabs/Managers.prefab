@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 879829619296461228}
   - component: {fileID: 161465472410381363}
+  - component: {fileID: 6545604856757209000}
   m_Layer: 0
   m_Name: UIManager
   m_TagString: Untagged
@@ -48,6 +49,19 @@ MonoBehaviour:
   _mainCanvas: {fileID: 0}
   _scoreText: {fileID: 0}
   _highScoreText: {fileID: 0}
+--- !u!114 &6545604856757209000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 365572799877747765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbbf0e9365612684b98c98dceda1f2eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _deadPanel: {fileID: 0}
 --- !u!1 &1762245349141757375
 GameObject:
   m_ObjectHideFlags: 0
@@ -350,7 +364,7 @@ MonoBehaviour:
   - {fileID: 3674082542711272903, guid: 67604129851473f4da657210d3022f59, type: 3}
   _maxEnemies: 2
   _spawnInterval: 20
-  _firstSpawnInterval: 180
+  _firstSpawnInterval: 100
   _minSpawnRange: 500
   _maxSpawnRange: 2000
 --- !u!1 &3211889526052681350
@@ -363,6 +377,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5637250656761915079}
   - component: {fileID: 7020179323757263755}
+  - component: {fileID: 1754014318197342527}
   m_Layer: 0
   m_Name: MissionManager
   m_TagString: Untagged
@@ -400,6 +415,106 @@ MonoBehaviour:
   _missionData: {fileID: 11400000, guid: 5fff2e8c9dba4ef40a48977e65164a7a, type: 2}
   _missionUI: {fileID: 0}
   _pauseWhileBrief: 1
+  _objectiveTransitionDelay: 10
+  _enemyShipManager: {fileID: 9200493200643051228}
+  _introAudioSource: {fileID: 1754014318197342527}
+  _missionStartDelay: 10
+--- !u!82 &1754014318197342527
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211889526052681350}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &6324504398911897822
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,6 +559,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ff2d81ac5c755a47ac3539360ff017e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _pauseMenu: {fileID: 0}
 --- !u!1 &6378499261878980819
 GameObject:
   m_ObjectHideFlags: 0

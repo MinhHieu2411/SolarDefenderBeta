@@ -9,6 +9,7 @@ TagManager:
   - RearCamera
   - PlayerProjectile
   - MotherShip
+  - Enemy
   layers:
   - Default
   - TransparentFX

@@ -15,6 +15,11 @@ public class MissionManager : MonoBehaviour
     [SerializeField] bool _pauseWhileBrief = true;
     [SerializeField] float _objectiveTransitionDelay = 10f;
     [SerializeField] EnemyShipManager _enemyShipManager;
+    [SerializeField] string _nextMission = "Mission2_Scramble";
+
+    [Header("Mission Introduction")]
+    [SerializeField] AudioSource _introAudioSource;
+    [SerializeField, Min(0f)] float _missionStartDelay = 10f;
 
     bool _transitioningObjective;
 
@@ -47,10 +52,43 @@ public class MissionManager : MonoBehaviour
             enabled = false;
             return;
         }
+        _openBrief = false;
+        GameManager.Instance?.SetUIInputMode(false);
+        StartCoroutine(MissionOpening());
+    }
+    private IEnumerator MissionOpening()
+    {
+        float startTime = Time.realtimeSinceStartup;
+        if (_missionData._introLines != null)
+        {
+            foreach (MissionIntroLine line in _missionData._introLines)
+            {
+                _missionUI.ShowSubtitle(line.subtitle);
+
+                if (line.voice != null && _introAudioSource != null)
+                {
+                    _introAudioSource.PlayOneShot(line.voice);
+                    yield return new WaitForSecondsRealtime(line.voice.length);
+                }
+                else
+                {
+                    yield return new WaitForSecondsRealtime(line.durationWithoutVoice);
+                }
+
+                _missionUI.HideSubtitle();
+                yield return new WaitForSecondsRealtime(line.gapAfter);
+            }
+        }
+        float elapsed = Time.realtimeSinceStartup - startTime;
+        float remaining = _missionStartDelay - elapsed;
+
+        if (remaining > 0f) yield return new WaitForSecondsRealtime(remaining);
+
+        _missionUI.HideSubtitle();
         ActivateCurrentObjective();
     }
 
-     void ActivateCurrentObjective()
+    void ActivateCurrentObjective()
     {
         if(_objectiveIndex >= _missionData._objectives.Length)
         {
@@ -58,6 +96,8 @@ public class MissionManager : MonoBehaviour
             return;
         }
         MissionObjective objective = _missionData._objectives[_objectiveIndex];
+        if (objective.enableEnemyManagerOnStart) SetEnemyManagerActive(true);
+   
         _objectiveProgress = 0;
         _openBrief = true;
 
@@ -96,8 +136,11 @@ public class MissionManager : MonoBehaviour
     public void CompleteCurrentObjective()
     {
         if (_transitioningObjective || _missionEnded) return;
-        //stop spawn
-        if(_objectiveIndex == _missionData._objectives.Length) MissionManager.Instance?.ReportProgress("tutorial_destroy");
+        if (_objectiveIndex < _missionData._objectives.Length)
+        {
+            MissionObjective objective =_missionData._objectives[_objectiveIndex];
+            if (objective.disableEnemyManagerOnComplete) SetEnemyManagerActive(false);
+        }
         _transitioningObjective = true;
         StartCoroutine(TransitionToNextObjective());
     }
@@ -135,12 +178,26 @@ public class MissionManager : MonoBehaviour
     }
     public void NextMission()
     {
-        SceneLoader.LoadScene("Mission2_Scramble");
+        SceneLoader.LoadScene(_nextMission);
     }
     public void ReturnToMenu()
     {
         Time.timeScale = 1f;
         SceneLoader.LoadScene("MainMenu");
+    }
+    void SetEnemyManagerActive(bool active)
+    {
+        if (_enemyShipManager == null)
+        {
+            Debug.LogWarning("EnemyShipManager reference is missing!");
+            return;
+        }
+
+        _enemyShipManager.gameObject.SetActive(active);
+
+        Debug.Log(
+            $"EnemyShipManager {(active ? "ENABLED" : "DISABLED")}"
+        );
     }
 
     private void OnDestroy()

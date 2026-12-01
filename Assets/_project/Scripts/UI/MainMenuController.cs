@@ -5,12 +5,12 @@ using UnityEngine;
 public class MainMenuController : MonoBehaviour
 {
     [Header("Scene")]
-    [SerializeField] string _firstMissionScene = "Mission1_Tutorial";
+    [SerializeField] string _firstScene = "IntroCutscene";
     [SerializeField] string _tutorialScene = "Tutorial_Scene";
     [SerializeField] string _survivalScene = "Survival_Scene";
     public void StartGame()
     {
-        SceneLoader.LoadScene(_firstMissionScene);
+        SceneLoader.LoadScene(_firstScene);
     }
     public void StartTutorial()
     {

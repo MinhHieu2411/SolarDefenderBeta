@@ -24,11 +24,16 @@ public class MissionUI : MonoBehaviour
     [SerializeField] GameObject _resultPanel;
     [SerializeField] TMP_Text _resultTitle;
     [SerializeField] TMP_Text _resultDescription;
+
+    [Header("Mission Introduction")]
+    [SerializeField] GameObject _subtitlePanel;
+    [SerializeField] TMP_Text _subtitleText;
     public void Init()
     {
         _briefPanel.SetActive(false);
         _trackerPanel.SetActive(false);
         _resultPanel.SetActive(false);
+        _subtitlePanel.SetActive(false);
     }
     public void ShowBrief(MissionObjective objective, int currentIndex, int totalObjectivess)
     {
@@ -51,7 +56,7 @@ public class MissionUI : MonoBehaviour
     {
         _trackerPanel.SetActive(true);
         _trackerLabel.text = objective.objectiveTitle;
-        _trackerTitle.text = objective.description;
+        _trackerTitle.text = objective.hint;
         _progressText.text = $" Progress: {currentProgress}/{objective.requiredAmount}";
     }
     public void ShowCompleted()
@@ -72,5 +77,15 @@ public class MissionUI : MonoBehaviour
         _resultPanel.SetActive(true);
         _resultTitle.text = "MISSION FAILED!";
         _resultDescription.text = reason;
+    }
+    public void ShowSubtitle(string message)
+    {
+        _subtitlePanel.SetActive(true);
+        _subtitleText.text = message;
+    }
+
+    public void HideSubtitle()
+    {
+        _subtitlePanel.SetActive(false);
     }
 }

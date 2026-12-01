@@ -1270,7 +1270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49450bdaa2b11d44f82b7e019ed6a391, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _firstMissionScene: Mission1_Tutorial
+  _firstScene: IntroCutscene
   _tutorialScene: Tutorial_Scene
   _survivalScene: Survival_Scene
 --- !u!1 &1195799635

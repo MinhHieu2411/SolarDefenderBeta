@@ -116,6 +116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11cc8bd973b42294fad86c95afbceab9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _useBillboard: 1
   _healthBarImage: {fileID: 3029433356712123115}
   _updateRate: 1
   _damageHandler: {fileID: 9078108288692888337}
@@ -569,6 +570,7 @@ MonoBehaviour:
   _coolDown: 10
   _reloadTime: 30
   _launchSound: {fileID: 8300000, guid: 7a15fc41b1d885940a382f983eb3f01b, type: 3}
+  _emptySound: {fileID: 0}
   MissileFired:
     m_PersistentCalls:
       m_Calls: []
@@ -4127,7 +4129,7 @@ GameObject:
   - component: {fileID: -439439032905543591}
   m_Layer: 8
   m_Name: EnemyShip
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7620,6 +7622,7 @@ MonoBehaviour:
   _coolDown: 10
   _reloadTime: 30
   _launchSound: {fileID: 8300000, guid: 7a15fc41b1d885940a382f983eb3f01b, type: 3}
+  _emptySound: {fileID: 0}
   MissileFired:
     m_PersistentCalls:
       m_Calls: []
@@ -9019,6 +9022,7 @@ MonoBehaviour:
   _projectilePrefab: {fileID: 3622341276432709778, guid: b0e75d47fc53d1b48be70dc4b3a209b7, type: 3}
   _muzzle: {fileID: 5684307092329704799}
   _fireSound: {fileID: 8300000, guid: de812cfb519929c4aad9d296f655c81d, type: 3}
+  _emptySound: {fileID: 0}
 --- !u!82 &5403364908673622952
 AudioSource:
   m_ObjectHideFlags: 0
@@ -10053,6 +10057,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11cc8bd973b42294fad86c95afbceab9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _useBillboard: 1
   _healthBarImage: {fileID: 3680550753287096828}
   _updateRate: 1
   _damageHandler: {fileID: 6966128576755730941}
@@ -10274,6 +10279,7 @@ MonoBehaviour:
   _projectilePrefab: {fileID: 3622341276432709778, guid: b0e75d47fc53d1b48be70dc4b3a209b7, type: 3}
   _muzzle: {fileID: 4013992818946096544}
   _fireSound: {fileID: 8300000, guid: de812cfb519929c4aad9d296f655c81d, type: 3}
+  _emptySound: {fileID: 0}
 --- !u!82 &6787895285128098200
 AudioSource:
   m_ObjectHideFlags: 0
