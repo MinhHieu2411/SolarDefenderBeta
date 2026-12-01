@@ -2,7 +2,7 @@
 - Project name: SolarDefenderBeta
 - Unity version: Unity 2022.3.62f2
 - Active game object:
-  - Name: GameManager
-  - Tag: Untagged
-  - Layer: Default
+  - Name: Player Fighter
+  - Tag: Player
+  - Layer: Player
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

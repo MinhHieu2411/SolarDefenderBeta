@@ -58,9 +58,11 @@ public class BotShipController : ShipController
         SetState(EnemyShipState.Patrol);
         base.OnEnable();
     }
-     void OnDisable()
+    public override void OnDisable()
     {
         ShipDestroyed.Invoke(GetInstanceID());
+
+        base.OnDisable();
     }
 
     public override void Update()
