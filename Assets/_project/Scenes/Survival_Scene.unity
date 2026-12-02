@@ -223,6 +223,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: QuitToMainMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 2459830337119420822, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3569981078080294615, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
       propertyPath: _mainCamera
       value: 
@@ -263,10 +267,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5167654870052735830, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5192453831165524239, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1144586026139075069}
+      objectReference: {fileID: 1144586026139075068}
     - target: {fileID: 5192453831165524239, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ReloadCurrentScene
@@ -275,10 +283,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 5768117950008698230, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: _mothership
+      value: 
+      objectReference: {fileID: 288575843}
+    - target: {fileID: 5768117950008698230, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: _playerShip
+      value: 
+      objectReference: {fileID: 1772153596}
+    - target: {fileID: 5768117950008698230, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: _viewCamera
+      value: 
+      objectReference: {fileID: 1740340894}
     - target: {fileID: 6587093972949852158, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1144586026139075069}
+      objectReference: {fileID: 1144586026139075068}
     - target: {fileID: 6587093972949852158, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: QuitToMainMenu
@@ -440,6 +460,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 5591954637129006049, guid: 25724852195696646b65c6f7ed71d6fa, type: 3}
   m_PrefabInstance: {fileID: 251114437}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &288575843 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5592115376204235820, guid: 603a5d43440bb3240978425cd458eadc, type: 3}
+  m_PrefabInstance: {fileID: 8441579439726855855}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &421904141 stripped
 MonoBehaviour:
@@ -1236,6 +1261,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6545604856757209000, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _deadPanel
+      value: 
+      objectReference: {fileID: 148423368}
     - target: {fileID: 8423448823456037025, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _pauseMenu
       value: 
@@ -1256,10 +1285,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 3211889526052681350, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 365572799877747765, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1144586026139075069}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
 --- !u!114 &1144586026139075067 stripped
 MonoBehaviour:
@@ -1272,24 +1298,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ff2d81ac5c755a47ac3539360ff017e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1144586026139075068 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 365572799877747765, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+--- !u!114 &1144586026139075068 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6545604856757209000, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
   m_PrefabInstance: {fileID: 1144586026139075066}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1144586026139075069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1144586026139075068}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bbbf0e9365612684b98c98dceda1f2eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _deadPanel: {fileID: 148423368}
 --- !u!1001 &1417025010639208185
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -16,9 +16,9 @@ MonoBehaviour:
   _pitchForce: 1400
   _rollForce: 3000
   _yawForce: 2000
-  _shieldStrength: 1000
+  _shieldStrength: 400
   _shieldRegen: 500
-  _maxHealth: 2000
+  _maxHealth: 1500
   _blasterDamage: 50
   _blasterLauchForce: 200
   _blasterProjectileDuration: 3

@@ -16,4 +16,13 @@ MonoBehaviour:
   _missionTitle: 
   _missionDescription: 
   _sceneName: 
-  _objectives: []
+  _introLines: []
+  _objectives:
+  - objectiveID: tutorial_destroy
+    objectiveTitle: Destroy all Enemy in area
+    description: a
+    instruction: a
+    hint: 
+    requiredAmount: 30
+    enableEnemyManagerOnStart: 1
+    disableEnemyManagerOnComplete: 1

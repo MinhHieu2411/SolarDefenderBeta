@@ -267,6 +267,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: HUD
       objectReference: {fileID: 0}
+    - target: {fileID: 5508105583003220789, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5768117950008698230, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: _mothership
+      value: 
+      objectReference: {fileID: 8441579439726855856}
+    - target: {fileID: 5768117950008698230, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: _playerShip
+      value: 
+      objectReference: {fileID: 1772153596}
+    - target: {fileID: 5768117950008698230, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
+      propertyPath: _viewCamera
+      value: 
+      objectReference: {fileID: 1740340894}
     - target: {fileID: 6587093972949852158, guid: 33ddd1285fe440a46bee1684b86e1d5c, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1265,6 +1281,14 @@ PrefabInstance:
       propertyPath: _missionUI
       value: 
       objectReference: {fileID: 1292597532}
+    - target: {fileID: 7020179323757263755, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _missionStartDelay
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7020179323757263755, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _objectiveTransitionDelay
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8423448823456037025, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _pauseMenu
       value: 
@@ -1669,6 +1693,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 603a5d43440bb3240978425cd458eadc, type: 3}
+--- !u!4 &8441579439726855856 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5592115376204235820, guid: 603a5d43440bb3240978425cd458eadc, type: 3}
+  m_PrefabInstance: {fileID: 8441579439726855855}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8610282918233222792
 PrefabInstance:
   m_ObjectHideFlags: 0

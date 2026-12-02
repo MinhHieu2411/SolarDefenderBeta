@@ -32,7 +32,7 @@ public class ShipController : MonoBehaviour
     [SerializeField] float _yawAmount = 0f;
 
     Rigidbody _rigidbody;
-    bool _destroyHandled;
+    protected bool _destroyHandled;
     protected DamageHandler _damageHandler;
     iMovementControls MovementInput => _movementControls;
     iWeaponControls WeaponInput => _weaponControls;
@@ -115,7 +115,7 @@ public class ShipController : MonoBehaviour
     private void OnHealthChanged()
     {
     }
-    private void DestroyShip()
+    protected virtual void DestroyShip()
     {
         if (_destroyHandled) return;
         _destroyHandled = true;

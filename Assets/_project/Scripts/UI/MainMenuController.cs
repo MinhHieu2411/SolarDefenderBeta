@@ -10,15 +10,15 @@ public class MainMenuController : MonoBehaviour
     [SerializeField] string _survivalScene = "Survival_Scene";
     public void StartGame()
     {
-        SceneLoader.LoadScene(_firstScene);
+        LoadingScreenLoader.Load(_firstScene);
     }
     public void StartTutorial()
     {
-        SceneLoader.LoadScene(_tutorialScene);
+        LoadingScreenLoader.Load(_tutorialScene);
     }
     public void StartSurvival()
     {
-        SceneLoader.LoadScene(_survivalScene);
+        LoadingScreenLoader.Load(_survivalScene);
     }
     public void QuitGame()
     {

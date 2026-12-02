@@ -60,8 +60,6 @@ public class BotShipController : ShipController
     }
     public override void OnDisable()
     {
-        ShipDestroyed.Invoke(GetInstanceID());
-
         base.OnDisable();
     }
 
@@ -175,5 +173,13 @@ public class BotShipController : ShipController
             launcher.SetTarget(target);
         }
         _botWeaponControls.SetTarget(_target, attackRange, targetMask);
+    }
+    protected override void DestroyShip()
+    {
+        if (_destroyHandled) return;
+
+        ShipDestroyed.Invoke(GetInstanceID());
+
+        base.DestroyShip();
     }
 }

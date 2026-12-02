@@ -18,6 +18,12 @@ EditorBuildSettings:
     path: Assets/_project/Scenes/Survival_Scene.unity
     guid: edf3a68844d0da542804719c31ab8a0c
   - enabled: 1
+    path: Assets/_project/Scenes/Mission2_Scramble.unity
+    guid: 64ab04e342c9073488423f30fa43ffd5
+  - enabled: 1
+    path: Assets/_project/Scenes/LoadingScreen.unity
+    guid: 17238b9c73bd705478759117a4dc579d
+  - enabled: 1
     path: Assets/_project/Scenes/Tutorial_Scene.unity
-    guid: 623fc7d7b244d4040ba81604e8a5e02d
+    guid: 80fc9bd0cf62d6545b24477e75515d96
   m_configObjects: {}
