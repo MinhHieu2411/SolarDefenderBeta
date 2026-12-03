@@ -10,6 +10,7 @@ TagManager:
   - PlayerProjectile
   - MotherShip
   - Enemy
+  - Drone
   layers:
   - Default
   - TransparentFX

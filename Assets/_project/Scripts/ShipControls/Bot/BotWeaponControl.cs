@@ -29,9 +29,15 @@ public class BotWeaponControl : WeaponControlsBase
     }
      bool CanFireSecondary()
     {
-        if(!_target) return false;
-        if (!Physics.SphereCast(_transform.position, 3f, _transform.forward, out var hit, _attackRange, _layerMask)) return false;
-        return (_target.transform.forward - _transform.forward).magnitude < 0.5f;
+        if (!_target) return false;
+
+        Vector3 directionToTarget = (_target.position - _transform.position).normalized;
+
+        float angle = Vector3.Angle(_transform.forward, directionToTarget);
+        if (angle > 15f) return false;
+        if (!Physics.SphereCast(_transform.position, 3f, directionToTarget, out var hit, _attackRange, _layerMask)) return false;
+
+        return true;
     }
     public void SetTarget(Transform target, float attackRange, int targetMask)
     {
