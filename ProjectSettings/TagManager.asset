@@ -8,9 +8,9 @@ TagManager:
   - FollowCamera
   - RearCamera
   - PlayerProjectile
-  - MotherShip
   - Enemy
   - Drone
+  - Mothership
   layers:
   - Default
   - TransparentFX
@@ -28,7 +28,7 @@ TagManager:
   - AsteroidFractures
   - ExplosionEffects
   - MotherShip
-  - 
+  - Boss
   - 
   - 
   - 

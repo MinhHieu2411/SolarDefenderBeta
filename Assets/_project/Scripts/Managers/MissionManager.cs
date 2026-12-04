@@ -17,6 +17,15 @@ public class MissionManager : MonoBehaviour
     [SerializeField] EnemyShipManager _enemyShipManager;
     [SerializeField] string _nextMission = "Mission2_Scramble";
 
+    [Header("Mothership Integration")]
+    [SerializeField] MothershipController _mothership;
+    [SerializeField] Transform _mothershipDestination;
+    [SerializeField] string _mothershipMoveObjectiveID;
+    [SerializeField] string _mothershipSupportObjectiveID;
+    [SerializeField] string _mothershipBossCombatObjectiveID;
+    [SerializeField] Transform _mothershipBossTarget;
+    MothershipMovementControls _mothershipMovement;
+
     [Header("Mission Introduction")]
     [SerializeField] AudioSource _introAudioSource;
     [SerializeField, Min(0f)] float _missionStartDelay = 10f;
@@ -55,6 +64,29 @@ public class MissionManager : MonoBehaviour
         _openBrief = false;
         GameManager.Instance?.SetUIInputMode(false);
         StartCoroutine(MissionOpening());
+    }
+    private void OnEnable()
+    {
+        if (_mothership == null) return;
+
+        _mothershipMovement = _mothership.MovementController;
+        if (_mothershipMovement == null) return;
+        _mothershipMovement.DestinationReached.AddListener(OnMothershipDestinationReached);
+        _mothershipMovement.DestinationReached.AddListener(OnMothershipDestinationReached);
+    }
+
+    private void OnDisable()
+    {
+        if (_mothershipMovement != null)
+        {
+            _mothershipMovement.DestinationReached.RemoveListener(OnMothershipDestinationReached);
+        }
+    }
+
+    void OnMothershipDestinationReached()
+    {
+        if (string.IsNullOrEmpty(_mothershipMoveObjectiveID)) return;
+        ReportProgress(_mothershipMoveObjectiveID);
     }
     private IEnumerator MissionOpening()
     {
@@ -115,8 +147,8 @@ public class MissionManager : MonoBehaviour
         _openBrief = false;
         _missionUI.CloseBrief();
         if (_pauseWhileBrief) Time.timeScale = 1f;
-
         GameManager.Instance?.SetUIInputMode(false);
+        HandleMothershipObjectiveStarted();
     }
     public void ReportProgress(string objectiveID, int amount = 1)
     {
@@ -178,26 +210,43 @@ public class MissionManager : MonoBehaviour
     }
     public void NextMission()
     {
-        SceneLoader.LoadScene(_nextMission);
+        LoadingScreenLoader.Load(_nextMission);
     }
     public void ReturnToMenu()
     {
         Time.timeScale = 1f;
-        SceneLoader.LoadScene("MainMenu");
+        LoadingScreenLoader.Load("MainMenu");
     }
     void SetEnemyManagerActive(bool active)
     {
-        if (_enemyShipManager == null)
-        {
-            Debug.LogWarning("EnemyShipManager reference is missing!");
-            return;
-        }
-
+        if (_enemyShipManager == null) return;
         _enemyShipManager.gameObject.SetActive(active);
+    }
+    void HandleMothershipObjectiveStarted()
+    {
+        if (_mothership == null) return;
+        if (_objectiveIndex >= _missionData._objectives.Length) return;
 
-        Debug.Log(
-            $"EnemyShipManager {(active ? "ENABLED" : "DISABLED")}"
-        );
+        string currentID =_missionData._objectives[_objectiveIndex].objectiveID;
+        if (!string.IsNullOrEmpty(_mothershipMoveObjectiveID) &&
+            currentID == _mothershipMoveObjectiveID)
+        {
+            if (_mothershipDestination != null)
+            {
+                _mothership.BeginMovement(_mothershipDestination);
+            }
+        }
+        if (!string.IsNullOrEmpty(_mothershipSupportObjectiveID) && currentID == _mothershipSupportObjectiveID)
+        {
+            _mothership.SetSupportMissilesEnabled(true);
+        }
+        if (!string.IsNullOrEmpty(_mothershipBossCombatObjectiveID) && currentID == _mothershipBossCombatObjectiveID)
+        {
+            if (_mothershipBossTarget != null)
+            {
+                _mothership.StartBossCombat(_mothershipBossTarget);
+            }
+        }
     }
 
     private void OnDestroy()

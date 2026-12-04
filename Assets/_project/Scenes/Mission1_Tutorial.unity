@@ -1298,6 +1298,10 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _playerTransform
+      value: 
+      objectReference: {fileID: 1772153596}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _firstSpawnInterval
       value: 0
       objectReference: {fileID: 0}
@@ -1417,6 +1421,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 303333336}
+    - target: {fileID: 2983287038955540944, guid: 5577eab7ad6a58a4eab839cfb300f843, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextMission
+      objectReference: {fileID: 0}
     - target: {fileID: 3224482100860117832, guid: 5577eab7ad6a58a4eab839cfb300f843, type: 3}
       propertyPath: m_Name
       value: MissionUI
@@ -1509,6 +1517,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 303333336}
+    - target: {fileID: 7346660746179644771, guid: 5577eab7ad6a58a4eab839cfb300f843, type: 3}
+      propertyPath: m_text
+      value: Go to Warfare!
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7623c45ba7ca8ff4eb7c444ae7aa7e1c, type: 3}
   m_Name: Mission2_Data
   m_EditorClassIdentifier: 
-  _missionID: 
+  _missionID: mission_02
   _missionTitle: 
   _missionDescription: 
   _sceneName: 
@@ -23,6 +23,6 @@ MonoBehaviour:
     description: a
     instruction: a
     hint: 
-    requiredAmount: 30
+    requiredAmount: 1
     enableEnemyManagerOnStart: 1
     disableEnemyManagerOnComplete: 1

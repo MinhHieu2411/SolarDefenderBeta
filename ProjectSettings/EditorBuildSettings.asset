@@ -26,4 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_project/Scenes/Tutorial_Scene.unity
     guid: 80fc9bd0cf62d6545b24477e75515d96
+  - enabled: 1
+    path: Assets/_project/Scenes/Mission3_Escort.unity
+    guid: ba7c9cf1649b3614498cd1102b5cf360
   m_configObjects: {}

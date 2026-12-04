@@ -23,8 +23,16 @@ public class BotShipController : ShipController
     BotWeaponControl _botWeaponControls;
     EnemyShipState _state = EnemyShipState.None;
     Transform _transform;
-    GameObject PlayerShip => GameObject.FindGameObjectWithTag("Player");
+    GameObject PlayerShip => GameObject.FindGameObjectWithTag("Player"); 
+
+    [Header("Target Selection")]
+    [SerializeField] string _mothershipTag = "Mothership";
+    [SerializeField] string _allyShipTag = "AllyShip";
+
+    Transform _attackTarget;
     Transform _target;
+
+
     public UnityEvent<int> ShipDestroyed = new UnityEvent<int>();
 
     //data for debug
@@ -44,10 +52,11 @@ public class BotShipController : ShipController
     }
     public string HealthLevel => $"{_damageHandler.Health} / {_damageHandler.MaxHealth}";
 
-    bool InAttackRange => Vector3.Distance(PlayerShip.transform.position, _transform.position) <= _attackRange;
+    bool HasAttackTarget => _attackTarget != null && _attackTarget.gameObject.activeInHierarchy;
+    bool InAttackRange => HasAttackTarget && Vector3.Distance(_attackTarget.position, _transform.position) <= _attackRange;
     bool ShouldRetreat => _damageHandler.Health < (_damageHandler.MaxHealth * 0.3f);
-    bool ReachedPatrolTarget => Vector3.Distance(_target.position, _transform.position) < 0.15f;
-    bool ShouldReposition => Physics.SphereCast(_transform.position, 3f, _transform.forward, out var hit, 100f, _playerMask);
+    bool ReachedPatrolTarget => _target != null && Vector3.Distance(_target.position, _transform.position) < 0.15f;
+    bool ShouldReposition => Physics.SphereCast(_transform.position, 3f, _transform.forward, out var hit, 100f, _targetMask);
     public float VectorDifference => (PlayerShip.transform.forward - _transform.position).magnitude;
 
     public override void OnEnable()
@@ -55,6 +64,10 @@ public class BotShipController : ShipController
         _transform = transform;
         _botMovementControls = (BotMovementControls)_movementControls;
         _botWeaponControls = (BotWeaponControl)_weaponControls;
+        _state = EnemyShipState.None;
+        _target = null;
+
+        _attackTarget = GetRandomAttackTarget();
         SetState(EnemyShipState.Patrol);
         base.OnEnable();
     }
@@ -85,8 +98,8 @@ public class BotShipController : ShipController
 
      EnemyShipState Patrol()
     {
-        if (ShouldRetreat) return EnemyShipState.Retreat;
-        if (InAttackRange) return EnemyShipState.Attack;
+        if (ShouldRetreat) return EnemyShipState.Retreat; 
+        if (HasAttackTarget) return EnemyShipState.Attack;
         if (ReachedPatrolTarget)
         {
             _target.position = Random.insideUnitSphere * _patrolRange;
@@ -96,11 +109,13 @@ public class BotShipController : ShipController
     EnemyShipState Attack()
     {
         if (ShouldRetreat) return EnemyShipState.Retreat;
+        if (!HasAttackTarget) return EnemyShipState.Patrol;
         return ShouldReposition ? EnemyShipState.Reposition : EnemyShipState.Attack;
     }
     EnemyShipState Reposition()
     {
         if (ShouldRetreat) return EnemyShipState.Retreat;
+        if (!HasAttackTarget) return EnemyShipState.Patrol;
         return Vector3.Distance(_target.position, _transform.position) < 100f ? EnemyShipState.Attack : EnemyShipState.Reposition;
     }
     EnemyShipState Retreat()
@@ -111,6 +126,10 @@ public class BotShipController : ShipController
     void SetState(EnemyShipState state)
     {
         if (_state == state) return;
+        if (_target != null && _target != _attackTarget)
+        {
+            Destroy(_target.gameObject);
+        }
         _state  = state;
         switch (state)
         {
@@ -123,11 +142,9 @@ public class BotShipController : ShipController
                 }
                 break;
             case EnemyShipState.Attack:
-                if (_target)
-                {
-                    Destroy(_target.gameObject);
-                }
-                _target = PlayerShip.transform;
+                if (!HasAttackTarget) break;
+
+                _target = _attackTarget;
                 _botMovementControls.SetTarget(_target);
                 SetWeaponTarget(_target, _attackRange, _targetMask);
                 break;
@@ -140,6 +157,70 @@ public class BotShipController : ShipController
                 SetWeaponTarget(null, 0, 0);
                 break;
         }
+    }
+    Transform GetRandomAttackTarget()
+    {
+        /*List<Transform> targets = new List<Transform>();
+        ShipController[] ships = FindObjectsOfType<ShipController>();
+        foreach (ShipController ship in ships)
+        {
+            if (ship == this) continue;
+            if (!ship.gameObject.activeInHierarchy) continue;
+            string shipTag = ship.gameObject.tag;
+
+            if (shipTag == "Player" || shipTag == _mothershipTag || shipTag == _allyShipTag)
+            {
+                targets.Add(ship.transform);
+            }
+        }
+
+        if (targets.Count == 0)
+        {
+            return null;
+        }
+
+        Transform selected = targets[Random.Range(0, targets.Count)];
+        Debug.Log($"[BOT TARGET] {name} selected: {selected.name} | Tag: {selected.tag}", this);
+        return selected;*/
+            List<Transform> targets = new List<Transform>();
+
+            ShipController[] ships = FindObjectsOfType<ShipController>();
+
+            foreach (ShipController ship in ships)
+            {
+                if (ship == this) continue;
+                if (!ship.gameObject.activeInHierarchy) continue;
+
+                Debug.Log(
+                    $"[BOT TARGET CHECK] {ship.name} | " +
+                    $"Tag: {ship.gameObject.tag} | " +
+                    $"Type: {ship.GetType().Name}"
+                );
+
+                string shipTag = ship.gameObject.tag;
+
+                if (shipTag == "Player" ||
+                    shipTag == _mothershipTag ||
+                    shipTag == _allyShipTag)
+                {
+                    targets.Add(ship.transform);
+                }
+            }
+
+            if (targets.Count == 0)
+            {
+                Debug.LogWarning("[BOT TARGET] No valid targets found!");
+                return null;
+            }
+
+            Transform selected = targets[Random.Range(0, targets.Count)];
+
+            Debug.Log(
+                $"[BOT TARGET SELECTED] {name} -> {selected.name} ({selected.tag})"
+            );
+
+            return selected;
+        
     }
     Transform GetRepositionTarget()
     {
@@ -160,9 +241,11 @@ public class BotShipController : ShipController
     }
     private Transform GetRetreatTarget()
     {
-        var direction = PlayerShip.transform.position - _transform.position;
-        var target = new GameObject("Retreat Target").transform;
-        target.position = direction * -5000f;
+
+        Vector3 threatPosition = HasAttackTarget ? _attackTarget.position : _transform.position + _transform.forward;
+        Vector3 direction = (_transform.position - threatPosition).normalized;
+        Transform target = new GameObject("Retreat Target").transform;
+        target.position = _transform.position + direction * 5000f;
         return target;
     }
 
@@ -172,13 +255,13 @@ public class BotShipController : ShipController
         {
             launcher.SetTarget(target);
         }
-        _botWeaponControls.SetTarget(_target, attackRange, targetMask);
+        _botWeaponControls.SetTarget(target, attackRange, targetMask);
     }
     protected override void DestroyShip()
     {
         if (_destroyHandled) return;
 
-        ShipDestroyed.Invoke(GetInstanceID());
+        ShipDestroyed.Invoke(gameObject.GetInstanceID());
 
         base.DestroyShip();
     }

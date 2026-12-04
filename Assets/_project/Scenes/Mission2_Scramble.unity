@@ -1290,6 +1290,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 11400000, guid: 65e2bba21ae010a40a2d13b8d21c59e1, type: 2}
     - target: {fileID: 7020179323757263755, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _nextMission
+      value: Mission3_Escort
+      objectReference: {fileID: 0}
+    - target: {fileID: 7020179323757263755, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _missionStartDelay
       value: 5
       objectReference: {fileID: 0}
@@ -1302,21 +1306,45 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 148423367}
     - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
-      propertyPath: _spawnInterval
-      value: 15
+      propertyPath: _maxEnemies
+      value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _spawnInterval
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _playerTransform
+      value: 
+      objectReference: {fileID: 1772153596}
     - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _firstSpawnInterval
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _enemyShipPrefabs.Array.size
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
       propertyPath: _enemyShipPrefabs.Array.data[0]
       value: 
+      objectReference: {fileID: 2125889967169004984, guid: a2d772836df36c242a0b7e512557e9a7, type: 3}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _enemyShipPrefabs.Array.data[1]
+      value: 
       objectReference: {fileID: 6285061860267206224, guid: 80ca977f7ec21d14abf46b486a0f43bf, type: 3}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _enemyShipPrefabs.Array.data[2]
+      value: 
+      objectReference: {fileID: 366068538060907941, guid: 2cae596df65723e459bcb85ee66929b1, type: 3}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _enemyShipPrefabs.Array.data[3]
+      value: 
+      objectReference: {fileID: 8985382296040925488, guid: 331068f84b111244aa7a27fd2572bdc4, type: 3}
+    - target: {fileID: 9200493200643051228, guid: 5c273aa6d054d1540bf0f5e519aed5a6, type: 3}
+      propertyPath: _enemyShipPrefabs.Array.data[4]
+      value: 
+      objectReference: {fileID: 3629987711994722547, guid: 831a68119acd732469ea4021e8657570, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1433,6 +1461,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 303333336}
+    - target: {fileID: 2983287038955540944, guid: 5577eab7ad6a58a4eab839cfb300f843, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: NextMission
+      objectReference: {fileID: 0}
     - target: {fileID: 3224482100860117832, guid: 5577eab7ad6a58a4eab839cfb300f843, type: 3}
       propertyPath: m_Name
       value: MissionUI

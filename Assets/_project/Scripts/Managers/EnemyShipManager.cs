@@ -6,66 +6,85 @@ using System.Linq;
 public class EnemyShipManager : MonoBehaviour
 {
     [SerializeField] GameObject[] _enemyShipPrefabs;
+    [SerializeField] Transform _playerTransform;
     [SerializeField] int _maxEnemies = 1;
     [SerializeField] float _spawnInterval = 30f, _firstSpawnInterval = 10f;
     [SerializeField] float _minSpawnRange = 500f, _maxSpawnRange = 2000f;
 
-    List<GameObject> _enemyShips;
     float _spawnDelay;
-    Transform _transform;
-    int MaxEnemies { get; set; }
-    float SpawnInterval {  get; set; }
-    int ActiveEnemies => _enemyShips.Count(e  => e.activeSelf);
-    bool CanSpawnEnemyShip
+    readonly List<GameObject> _enemyShips = new List<GameObject>();
+
+
+    int ActiveEnemies
     {
         get
         {
-            _spawnDelay -= Time.deltaTime;
-            return _spawnDelay <= 0f && ActiveEnemies < MaxEnemies;
+            _enemyShips.RemoveAll(e => e == null);
+            return _enemyShips.FindAll(e => e.activeInHierarchy).Count;
         }
     }
 
-    GameObject RandomPrefab => _enemyShipPrefabs[Random.Range(0, _enemyShipPrefabs.Length)];
-
-     void Awake()
+    void OnEnable()
     {
-        _transform = transform;
-        MaxEnemies = _maxEnemies;
-        SpawnInterval = _spawnInterval;
-    }
-     void OnEnable()
-    {
-        _enemyShips = new List<GameObject>();
         _spawnDelay = _firstSpawnInterval;
     }
-     void Update()
+
+    void Update()
     {
-        if (CanSpawnEnemyShip)
-        {
-            SpawnEnemyShip();
-        }
+        if (ActiveEnemies >= _maxEnemies) return;
+        if (_playerTransform == null) return;
+        _spawnDelay -= Time.deltaTime;
+        if (_spawnDelay > 0f) return;
+
+        SpawnEnemyShip();
+        _spawnDelay = _spawnInterval;
     }
 
-     void SpawnEnemyShip()
+    void SpawnEnemyShip()
     {
-        var spawnPosition = Random.insideUnitSphere * Random.Range(_minSpawnRange, _maxSpawnRange);
-        var enemy = Instantiate(RandomPrefab, _transform);
-        enemy.GetComponent<BotShipController>().ShipDestroyed.AddListener(OnShipDestroyed);
-        enemy.transform.position = spawnPosition;
-        _spawnDelay = SpawnInterval;
-    }
+        if (_enemyShipPrefabs == null || _enemyShipPrefabs.Length == 0) return;
+        GameObject prefab = _enemyShipPrefabs[Random.Range(0, _enemyShipPrefabs.Length)];
+        if (prefab == null) return;
 
-     void OnShipDestroyed(int id)
-    {
-        for (var i = 0; i <  _enemyShips.Count; ++i)
+        Vector3 direction = Random.onUnitSphere;
+        float distance = Random.Range(_minSpawnRange, _maxSpawnRange);
+
+        Vector3 spawnPosition = _playerTransform.position + direction * distance;
+        GameObject enemy = Instantiate(prefab, spawnPosition, Quaternion.identity, transform);
+        BotShipController bot = enemy.GetComponent<BotShipController>();
+
+        if (bot == null)
         {
-            var ship  = _enemyShips[i];
-            if (ship.GetInstanceID() != id) continue;
-            _enemyShips.RemoveAt(i);
-            ship.GetComponent<BotShipController>().ShipDestroyed.RemoveListener(OnShipDestroyed);
-            Destroy(gameObject);
+            Destroy(enemy);
             return;
         }
-        ++MaxEnemies;
+        _enemyShips.Add(enemy);
+        bot.ShipDestroyed.AddListener(OnShipDestroyed);
+    }
+
+    void OnShipDestroyed(int id)
+    {
+        for (int i = _enemyShips.Count - 1; i >= 0; i--)
+        {
+            GameObject ship = _enemyShips[i];
+
+            if (ship == null)
+            {
+                _enemyShips.RemoveAt(i);
+                continue;
+            }
+
+            if (ship.GetInstanceID() != id) continue;
+            _enemyShips.RemoveAt(i);
+            BotShipController bot = ship.GetComponent<BotShipController>();
+            if (bot != null)
+            {
+                bot.ShipDestroyed.RemoveListener(
+                    OnShipDestroyed
+                );
+            }
+            Destroy(ship);
+            return;
+        }
     }
 }
